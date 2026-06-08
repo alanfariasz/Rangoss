@@ -1,0 +1,64 @@
+﻿header {
+    background-color: black;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    align-items: center;
+}
+
+
+.ancoras a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    padding: 10px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+    flex-wrap: wrap;
+}
+
+.imgProdutoCarrinho {
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+}
+
+.ancoras a:hover {
+    color: gold;
+}
+
+.ancoras img {
+    width: 27px;
+    margin-right: 5px;
+}
+
+.ancoras {
+    display: flex;
+    padding-top: 20px;
+}
+
+
+@media(max-width: 600px) {
+    .ancoras a {
+        font-size: 15px;
+        padding: 5px;
+        margin-right: 14px;
+    }
+}
+
+
+@media(max-width: 500px) {
+    .ancoras a {
+        font-size: 13px;
+        padding: 2px;
+        margin-right: 7px;
+    }
+
+    .ancoras img {
+        width: 17px;
+        margin-right: 5px;
+    }
+}

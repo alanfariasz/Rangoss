@@ -1,0 +1,21 @@
+﻿.tituloCadastro {
+    text-align: center;
+    font-size: 50px;
+    padding: 20px;
+}
+
+.lab {
+    display: grid;
+    padding: 50px;
+    margin: 100px 0;
+}
+
+.pCadastro {
+    padding: 10px 0;
+    text-transform: uppercase;
+}
+
+.btCadastro {
+    margin-top: 50px;
+    width: 150px
+}

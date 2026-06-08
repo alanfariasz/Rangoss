@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link rel="stylesheet" href="~/Content/home.css">
+    <link rel="stylesheet" href="~/Content/sobre.css">
+    <link rel="stylesheet" href="~/Content/cardapio.css">
+    <link rel="stylesheet" href="~/Content/delivery.css">
+    <link rel="stylesheet" href="~/Content/header.css">
+    <link rel="stylesheet" href="~/Content/modal.css">
+    <link rel="stylesheet" href="~/Content/footer.css">
+    <link rel="stylesheet" href="~/Content/cadastro.css">
+    <link rel="stylesheet" href="~/Content/login.css">
+    <link rel="stylesheet" href="~/Content/formulario.css">
+    <link rel="stylesheet" href="~/Content/usuario.css">
+    <link rel="stylesheet" href="~/Content/pedidoRealizado.css">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+    <header>
+        <div class="logo"><img src="~/Content/header1/logo.png" alt="logo do site"></div>
+        <nav class="ancoras">
+            <a @Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</a>
+            <a @Html.ActionLink("Sobre", "About", "Home", new { area = "" }, new { @class = "nav-link" })</a>
+            <a @Html.ActionLink("Cadastro", "Register", "Account", new { area = "" }, new { @class = "nav-link" })</a>
+            <a @Html.ActionLink("Login", "Login", "Account", new { area = "" }, new { @class = "nav-link" })>
+                <!-- MODAL CARRINHO -->
+                <!-- Botão para abrir o modal -->
+                <button id="abrirModalCarrinho"><img src="~/Content/header1/cart.png" alt=""></button>
+                <!-- Tag dialog para criar um modal para o carrinho de compras -->
+                <dialog id="modalCarrinho">
+                    <div id="modalCarrinhoHeader">
+                        <h2>Seu Carrrinho</h2>
+                        <!-- Botão para fechar modal -->
+                        <button id="fecharModalCarrinho">Fechar</button>
+                    </div>
+                    <!-- Para a exibição do carrinho é criada uma tabela -->
+                    <table class="tabelaCarrinho">
+                        <!-- No head da tabela ficam os nomes de cada coluna -->
+                        <thead>
+                            <tr>
+                                <th class="tabelaHeadCarrinho primeiraColuna">Item</th>
+                                <th class="tabelaHeadCarrinho segundaColuna">Preço</th>
+                                <th class="tabelaHeadCarrinho terceiraColuna">Quantidade</th>
+                            </tr>
+                        </thead>
+                        <!-- No corpo da tabela ficam os elementos do carrinho separados por colunas: 1ª: imageme e título; 2ª: preço; 3ª input para quantidade e botão para remover item -->
+                        <tbody>
+                            <!-- As linhas que serão exibidas são inseridas por JavaScript, logo essas abaixo não serão exibidas -->
+                            <!-- <tr class="produtoCarrinho">
+                        <td class="identificacaoProduto">
+                            <h3 class="tituloProdutoCarrinho"></h3>
+                            <img src=""style="width: 45px; height: 45px;" class="imgProdutoCarrinho" alt="">
+                        </td>
+                        <td class="precoProdutoCarrinho">R$23,99</td>
+                        <td><input type="number" min="0" value="1" class="inputQtdProdutos">
+                            <button class="btnRemoverProduto"><span class="material-symbols-outlined iconeRemoverProduto">
+                                    close
+                                </span></button>
+                        </td>
+                    </tr>
+                    <tr class="produtoCarrinho">
+                        <td class="identificacaoProduto">
+                            <h3 class="tituloProdutoCarrinho"></h3>
+                            <img src="" class="imgProdutoCarrinho" alt="">
+                        </td>
+                        <td class="precoProdutoCarrinho">R$23,99</td>
+                        <td><input type="number" min="0" value="5" class="inputQtdProdutos">
+                            <button class="btnRemoverProduto"><span class="material-symbols-outlined iconeRemoverProduto">
+                                    close
+                                </span></button>
+                        </td>
+                    </tr> -->
+                        </tbody>
+                        <!-- No footer exibimos o valor total da compra -->
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" id="containerTotalCarrinho">
+
+                                    <strong>Total </strong> <span class="precoTotal"> R$0,00</span>
+
+                                </td>
+
+                            </tr>
+                        </tfoot>
+                    </table>
+                    <!-- Botão para finalizar a compra -->
+                    <span id="containerBtnFinalizar">
+
+                        <button type="button" class="btnFinalizar" id="btnFinalizarCompra">
+                            Finalizar
+                            Compra
+                        </button>
+                    </span>
+                </dialog>
+            </a>
+
+
+
+        </nav>
+
+
+
+    </header>
+    <div class="containerTodo">
+        @RenderBody()
+    </div>
+        <footer>
+            <div class="desk divFooter">
+                <div class="contato d">
+
+                    <h1>Contatos</h1>
+
+                    <p>WhatsApp: <img class="deskicon" src="~/Content/footer/Whats.png" alt=""></p>
+                    <p>21988692752</p>
+
+                    <p>Telefone:</p>
+                    <p>21 2817-0470</p>
+
+                    <p>E-mail:</p>
+                    <p>rangossrestaurant@gmail.com</p>
+
+                    <h2>Endereço</h2>
+
+                    <p>Rua Santa Luzia, 240 - Cinelândia <br>  21959-076 - Rio de Janeiro - RJ</p>
+
+                </div>
+
+                <div class="redes">
+
+                    <h1>Redes Sociais</h1>
+
+                    <p>Instagram: <img class="deskicon" src="~/Content/footer/Insta.png" alt=""></p>
+                    <p>rangossrestaurant</p>
+
+                    <p>Facebook: <img class="deskicon" src="~/Content/footer/Face.png" alt=""></p>
+                    <p>Rangoss Restaurant</p>
+
+                    <a href="#"><img class="logodesk" src="~/Content/footer/Logo_desk.png" alt=""></a>
+
+                </div>
+
+                <div class="perguntas">
+
+                    <h1>Perguntas frequentes</h1>
+
+                    <p><a href="">Até onde entregamos?</a></p>
+                    <p><a href="">Qual é o nosso cardápio?</a></p>
+                    <p><a href="">Quais as formas de pagamento?</a></p>
+
+                </div>
+            </div>
+
+            <div class="mobi">
+
+                <div class="icon"><a href="#"><img src="~/Content/footer/Whats.png" alt=""></a> <br> <a href="#"><img src="~/css/footer/Face.png" alt=""></a> <br> <a href="#"><img src="~/css/footer/Insta.png" alt=""></a></div>
+                <div class="logo"><a href="#"><img src="~/Content/footer/Logo_desk.png" alt=""></a></div>
+            </div>
+
+        </footer>
+
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+    <script src="~/Scripts/modal.js"></script>
+</body>
+</html>

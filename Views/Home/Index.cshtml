@@ -1,0 +1,126 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+
+
+
+<div id="demo" class="carousel slide" data-bs-ride="carousel">
+
+    <!-- Indicadores/pontos -->
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#demo" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#demo" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#demo" data-bs-slide-to="2"></button>
+        <button type="button" data-bs-target="#demo" data-bs-slide-to="3"></button>
+
+    </div>
+
+    <!-- A apresentação de slides/carrossel -->
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="~/Content/homeImgs/home_carrossel/m_img-carrocel-01-1.jpeg" alt="Imagem Carrosel 1" class="d-block"
+                 style="width:100%">
+            <div class="carousel-caption">
+                <button type="button" id="btn_carrossel1" class="btn btn-outline-light"><a class="conhecaME" @Html.ActionLink("Venha nos conhecer", "About", "Home", new { area = "" }, new { @class = "nav-link" })</a></button>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="~/Content/homeImgs/home_carrossel/m_img-carrocel-02-2.jpeg" alt="Imagem Carrossel 2" class="d-block"
+                 style="width:100%">
+            <div class="carousel-caption">
+                <p>Experimente o nosso</p>
+                <h3>Hamburger</h3>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="~/Content/homeImgs/home_carrossel/m_img-carrocel-03-3.jpeg" alt="Imagem Carrossel 3" class="d-block"
+                 style="width:100%">
+            <div class="carousel-caption">
+                <p>Jogue enquanto</p>
+                <h3>Come!</h3>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="~/Content/homeImgs/home_carrossel/m_img-carrocel-04-4.jpeg" alt="Imagem Carrossel 4" class="d-block"
+                 style="width:100%">
+            <div class="carousel-caption">
+                <p>Coma a nossa</p>
+                <h3>Pizza</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controles/ícones esquerdo e direito -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#demo" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#demo" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+
+
+
+<!-- Terceira seção da home. Neste caso, usamos a alternativa de utilizar a imagem de background da seção no CSS -->
+<!-- A terceira seção aproveita os mesmos elemento da primeira seção -->
+<section class="secao_apresentacao3">
+    <div class="container_img_apresentacao">
+        <img class="img_apresentacao" src="~/Content/homeImgs/home_apresentacao/m_img-apresentaçao-03.jpg">
+        <img class="img_apresentacao" src="~/Content/homeImgs/home_apresentacao/m_img-apresentaçao-04.jpg">
+    </div>
+    <div class="container_txt_apresentacao">
+        <h2 class="titulo_apresentacao">
+            Diversão pra você e toda a sua família
+            <div class="linha"></div>
+        </h2>
+        <p class="paragrafo_apresentacao">
+            Contrary to popular belief, Lorem Ipsum is not simply random text. It has
+            roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard
+            McClintock, a Latin professor at Hampden-Sydney College in Virginia.
+        </p>
+        <a id="btn_apresentacao_responsivo1" class="btn btn-warning" @Html.ActionLink("Menu", "Contact", "Home", new { area = "" }, new { @class = "" })</a> <!-- Este botão aparecerá somente quando houver a renderização do tamnho da página web para dispositivos móveis -->
+    </div>
+</section>
+
+<!-- Seção do delivery -->
+<div class="background_delivery">
+    <!-- Aqui entrará a imagem de background que englobará a seção -->
+    <section class="secao_delivery">
+        <div class="container_img_delivery">
+            <img class="img_delivery" src="~/Content/homeImgs/home_delivery/img_delivery.jpg" alt="">
+        </div>
+        <div class="container_txt_delivery">
+            <h2 class="titulo_delivery">
+                Nós também temos Delivery! <div class="linha2"></div>
+            </h2>
+            <img id="img_delivery_responsivo" class="img_delivery" src="~/Content/homeImgs/home_delivery/img_delivery.jpg" alt="">
+            <p class="paragrafo_delivery">
+                Amandinha linda do nosso coração, sempre será lembrada como a garota mais
+                carismática da turma
+            </p>
+            <a id="btn_delivery" class="btn btn-outline-danger" @Html.ActionLink("Peça Já!", "Delivery", "Home", new { area = "" }, new { @class = "nav-link" })</a>
+        </div>
+        <div class="container_btn_delivery">
+            <a id="btn_delivery_responsivo" class="btn btn-outline-danger" @Html.ActionLink("Peça Já!", "Delivery", "Home", new { area = "" }, new { @class = "nav-link" })>Peça Já</a>
+        </div>
+    </section>
+</div>
+
+<!-- Seção de parcerias -->
+<section class="secao_parcerias">
+    <h2 class="titulo_parcerias">PARCERIAS</h2>
+    <div class="container_parceiros">
+        <img class="logo_parcerias" src="~/Content/homeImgs/home_parcerias/logo-parcerias1.png" alt="logo do alan">
+        <img class="logo_parcerias" src="~/Content/homeImgs/home_parcerias/logo-parcerias2.png" alt="logo da amanda">
+        <img class="logo_parcerias" src="~/Content/homeImgs/home_parcerias/logo-parcerias3.png" alt="logo do caio">
+        <img class="logo_parcerias" src="~/Content/homeImgs/home_parcerias/logo-parcerias4.png" alt="logo do jp">
+        <img class="logo_parcerias" src="~/Content/homeImgs/home_parcerias/logo-parcerias5.png" alt="logo do nathan">
+        <img class="logo_parcerias" src="~/Content/homeImgs/home_parcerias/logo-parcerias6.png" alt="logo do vt">
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="src/js/header.js"></script>
+<script src="/src/js/modal.js"></script>

@@ -1,0 +1,457 @@
+﻿::selection {
+    color: #000000;
+    background: #FFCA4E;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Estilizando o icone no header */
+
+#abrirModal {
+    background: none;
+    margin-top: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+
+.body_cardapio_demonstrativo {
+    background-color: #DCA731;
+    background-image: url(/Content/cardapio_demonstrativo/demonstrativo_background/castelo.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: 50% 30%;
+    margin: 0;
+    /* background-position: 90%; */
+}
+
+.mainCardapioDemonstrativo {
+    background: #00000036;
+    display: grid;
+    z-index: 1;
+    object-fit: cover;
+}
+
+
+/*ESTILIZAÇÃO DO TOP RANGOSS*/
+.topRangoss {
+    display: grid;
+    place-items: center; /*CENTRALIZAR*/
+    color: #ffffff;
+    font-size: 50px;
+    margin: 50px;
+    text-transform: uppercase;
+}
+
+.top { /*TITULO TOP RANGOSS*/
+    display: flex;
+}
+/* RESPONSIVIDADE TOP RANGOSS TITULO */
+@media (max-width:570px) {
+    .top {
+        display: grid;
+        place-items: center;
+    }
+}
+
+.pedidosPopulares {
+    display: flex;
+}
+
+.pedido {
+    margin: 30px;
+    position: relative;
+    width: 50%;
+}
+
+.meio { /*imagem do meio*/
+    margin: 0px 0px 0px 20px;
+}
+
+.imagem {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.escondida { /*DIV ESCONDIDA QUE SOBE*/
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 2px;
+    right: 0;
+    height: 100%;
+    width: 100%;
+    opacity: 0;
+    transition: .5s ease;
+    background-color: #DCA731;
+}
+
+.pedido:hover .escondida {
+    opacity: 0.8;
+}
+
+.textoPedido { /*TEXTO QUE FICA DENTRO DA DIV ESCONDIDA*/
+    color: white;
+    font-size: 20px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -webkit-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+
+/* RESPONSIVIDADE DO TOP RANGOSS */
+@media (max-width:1350px) { /*DIMINUIR O TAMANHO DO TEXTO DENTRO DAS IMAGENS*/
+    .textoPedido {
+        font-size: 15px;
+    }
+}
+
+@media (max-width:1200px) {
+    .topRangoss {
+        margin: 10px;
+    }
+
+    .pedidosPopulares { /*FAZ AS IMAGENS FICAREM EM UMA SÓ COLUNA*/
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 5px;
+        place-items: center;
+    }
+
+    .topRangoss h2 {
+        font-size: 150%;
+    }
+}
+
+@media (max-width:565px) {
+    .textoPedido {
+        font-size: 10px;
+    }
+}
+
+
+/*ESTILIZAÇÃO DO MENU*/
+.menuCompleto {
+    padding: 0px;
+    margin: 50px auto;
+    display: grid;
+    place-items: center;
+}
+
+.tituloMenu {
+    margin: 10px 30px;
+    text-transform: uppercase;
+    font-size: 60px;
+    font-weight: bolder;
+    color: #fff;
+}
+
+.botaoMenu {
+    background: transparent;
+    border: #FFD700 2px solid;
+    text-decoration: none;
+    font-weight: bolder;
+    color: #fff;
+    padding: 40px 50px;
+    border-radius: 15px;
+    margin: 20px;
+}
+
+    .botaoMenu:hover {
+        transform: scale(1.09);
+        filter: drop-shadow(0px 0px 10px #FFD700);
+    }
+
+/* RESPONSIVIDADE BOTOES */
+@media (max-width:1050px) {
+
+    .botaoMenu {
+        padding: 50px 30px
+    }
+}
+
+@media (max-width:890px) {
+    .botoesCardapio {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .botaoMenu {
+        padding: 40px 25px
+    }
+}
+
+@media (max-width:600px) {
+    .botaoMenu {
+        padding: 20px
+    }
+}
+
+@media (max-width:500px) {
+    .botoesCardapio {
+        grid-template-columns: 1fr;
+    }
+
+    .botaoMenu {
+        margin: 5px;
+        padding: 20px 10px;
+    }
+}
+
+/* RESPONSIVIDADE MENU */
+@media (max-width:1100px) {
+    .menuCompleto {
+        padding: 0px;
+        margin: 40px auto;
+        display: grid;
+        place-items: center;
+    }
+
+    .tituloMenu {
+        display: grid;
+        place-items: center;
+        margin: 10px 10px;
+        text-transform: uppercase;
+        font-size: 60px;
+        font-weight: bolder;
+    }
+}
+
+@media (max-width:550px) {
+    .menuCompleto {
+        margin: 10px auto;
+    }
+
+    .tituloMenu {
+        margin: 10px 5px;
+        font-size: 60px;
+    }
+}
+
+/* PLACAS */
+
+.avisos {
+    display: flex;
+    align-items: center;
+}
+
+.avisoPlaca {
+    align-items: center;
+    display: block;
+    animation: quicar 1s infinite alternate; /*ADCIONANDO O KEYFRAMES BOUNCE*/
+    -webkit-animation: quicar 1s infinite alternate; /*ESPICIFICANDO QUE A ANIMAÇÃO É INFINITA (LOOP)*/
+    border: 3px solid #FFD700;
+    border-radius: 15px;
+    padding: 10px;
+}
+
+@keyframes quicar {
+    from {
+        transform: translateY(5px); /*DIREÇÃIO QUE ELA VAI*/
+    }
+
+    to {
+        transform: translateY(-25px); /*DIREÇÃO QUE VOLTA*/
+    }
+}
+
+@-webkit-keyframes quicar {
+    from {
+        transform: translateY(0px);
+    }
+
+    to {
+        transform: translateY(-15px);
+    }
+}
+
+
+.avisoPlaca h3 {
+    text-decoration: none;
+    color: #FFD700;
+    text-transform: uppercase;
+    text-align: center;
+    filter: drop-shadow(0px 0px 10px yellow);
+}
+
+.avisoPlaca p {
+    color: #fff;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    margin-left: 0;
+}
+
+.avisoPlaca:hover {
+    transform: scale(1.02);
+    filter: drop-shadow(20px 20px 20px #ffffff); /*ANIMAÇÃO DE CORES AO REDOR DA VIDA*/
+}
+
+
+/* RESPONSIVIDADE PLACAS */
+@media (max-width:890px) {
+    .segunda {
+        display: none;
+    }
+
+    .avisos {
+        display: grid;
+        place-items: center;
+    }
+
+    .avisoPlaca {
+        width: 350px;
+    }
+}
+
+@media (max-width:500px) {
+    .avisoPlaca {
+        padding: 5px 0px;
+        width: 200px;
+    }
+}
+
+
+
+/* ESTILIZAÇÃO DA SESSÃO PRATOS DO CARDAPIO */
+
+.containerCaixa {
+    margin: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    place-items: center;
+}
+
+    .containerCaixa :hover { /*DIV COM TODOS OS CARDS DENTRO*/
+        transform: scale(1.02); /*AUMENTA O TAMANHO DA DIV*/
+        opacity: 1.0; /*OPACIDADE DA DIV*/
+        transition: all 0.5s; /*TEMPO DE TRANSIÇÃO*/
+        filter: drop-shadow(0px 0px 10px #FFD700); /*ANIMAÇÃO DE CORES AO REDOR DA VIDA*/
+    }
+
+.containerInfo { /*DIV DE CADA CARD*/
+    border-radius: 5px;
+    border: 2px #f3af1c solid;
+    margin: 20px;
+    height: 340px;
+    width: 255px;
+    opacity: 0.9;
+}
+
+    .containerInfo :hover { /*TIRANDO AS ANIMAÇOES DOS ITENS DE DENTRO DA DIV*/
+        transition: none;
+        filter: none;
+        transform: none;
+    }
+
+    .containerInfo img {
+        width: 250px;
+        border: 2px solid #382400;
+        border-radius: 5px;
+    }
+
+.subtitulo {
+    opacity: 1.01;
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+}
+
+.containerCaixa p {
+    margin: 20px;
+}
+
+.sobremesas, .btpratos, .bebSAlcool, .bebCAlcool { /*TITULOS DE CADA SESSÃO*/
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    font-size: 50px;
+    margin: 0px 100px 100px 100px;
+    text-transform: uppercase;
+}
+
+
+/* RESPONSIVIDADE DOS CARDS */
+@media (max-width:1500px) {
+
+    .containerCaixa {
+        margin: 5px;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .containerInfo {
+        margin: 5px;
+    }
+}
+
+@media (max-width:850px) {
+    .containerCaixa {
+        grid-template-columns: 1fr 1fr;
+        place-items: center;
+    }
+}
+
+@media (max-width:550px) {
+    .containerCaixa {
+        grid-template-columns: 1fr;
+        margin: 0px;
+        padding: 0px;
+    }
+
+    .containerInfo {
+        margin: 10px 0px;
+    }
+}
+
+/*RESPONSIVIDADE TITULO SESSOES*/
+@media (max-width:550px) {
+    .sobremesas, .btpratos, .bebSAlcool, .bebCAlcool { /*TITULOS DE CADA SESSÃO*/
+        display: grid;
+        place-items: center;
+        /* color: #ffffff; */
+        font-size: 40px;
+        margin: 0px 20px 20px 20px;
+        text-transform: uppercase;
+    }
+}
+
+
+
+/*relacionado ao javaScript*/
+.conteudoCardapio {
+    display: none;
+}
+
+.ativa {
+    display: block;
+    animation: mudarConteudo 0.9s;
+}
+
+.selecionadoCar {
+    transform: scale(1.1);
+    box-shadow: 2px -1px 5px 2px #fff, 7px 7px 20px 0px #DCA731, 4px 4px 5px 0px #FFD700;
+    transition: 400ms ease all;
+    font-size: 15px;
+    font-weight: bolder;
+    color: #ffffff;
+}
+
+@keyframes mudarConteudo {
+    from {
+        opacity: 0.50;
+        transform: translateY(-80px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
